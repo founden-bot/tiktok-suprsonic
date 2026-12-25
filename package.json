@@ -1,0 +1,53 @@
+{
+  "name": "tiktok-suprsonic",
+  "version": "0.1.1",
+  "description": "Download public TikTok videos without watermark (MP4 or MP3/M4A), fetch TikTok captions and list profile videos from Node.js servers. Zero runtime dependencies, no headless browser, no cookies, no proxies.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "bin": {
+    "tiktok-suprsonic": "bin/cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "bin/cli.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.*js"
+  },
+  "keywords": [
+    "tiktok",
+    "tiktok-downloader",
+    "tiktok-video-download-api",
+    "tiktok-no-watermark",
+    "tiktok-api",
+    "tiktok-mp4",
+    "tiktok-mp3",
+    "tiktok-captions",
+    "tiktok-transcript",
+    "tiktok-ad-breakdown",
+    "video-ad-breakdown",
+    "video-downloader",
+    "nodejs",
+    "suprsonic"
+  ],
+  "homepage": "https://suprsonic.ai/tiktok-video-downloader?utm_source=tiktok-suprsonic&utm_medium=github",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/founden-bot/tiktok-suprsonic.git"
+  },
+  "author": "Suprsonic <support@suprsonic.ai>"
+}
