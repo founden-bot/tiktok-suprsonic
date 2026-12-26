@@ -3,23 +3,37 @@
  * Zero runtime dependencies: runs on Node 18+ fetch with no Playwright, no Chromium, no cookies, no proxies.
  */
 
-import { createWriteStream } from "node:fs";
+import { createWriteStream, readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
+import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
-export const VERSION = "0.1.1";
+export const VERSION = "0.1.4";
 export const DEFAULT_BASE_URL = "https://suprsonic.ai";
 export const KEY_URL =
   "https://suprsonic.ai/get-api-key?utm_source=tiktok-suprsonic&utm_medium=npm";
+const STARTER_PACK_URL =
+  "https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=tiktok-suprsonic&utm_medium=402";
 
 const USER_AGENT = `tiktok-suprsonic/${VERSION}`;
 
+function savedKey() {
+  try {
+    const root = (process.env.XDG_CONFIG_HOME || "").trim() || join(homedir(), ".config");
+    return readFileSync(join(root, "suprsonic", "key"), "utf8").trim();
+  } catch {
+    return "";
+  }
+}
+
 function resolveKey(apiKey) {
-  const key = (apiKey ?? process.env.SUPRSONIC_API_KEY ?? "").trim();
+  const key = (apiKey ?? process.env.SUPRSONIC_API_KEY ?? savedKey()).trim();
   if (!key) {
-    throw new Error(`Set SUPRSONIC_API_KEY or pass { apiKey }. Get 25 free credits (no card): ${KEY_URL}`);
+    throw new Error(
+      `Run \`npx suprsonic-ai-sdk login\` or \`uvx suprsonic login\` (25 free credits, no card, saves ~/.config/suprsonic/key), set SUPRSONIC_API_KEY, or pass { apiKey }. Key page: ${KEY_URL}`,
+    );
   }
   return key;
 }
@@ -42,11 +56,19 @@ async function postJson(endpoint, body, { apiKey, baseUrl, fetchImpl = globalThi
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload?.success) {
-    const err = payload?.error ?? {};
-    const message = err.message || err.detail || err.title || `HTTP ${response.status}`;
+    const err = payload?.error ?? payload?.detail ?? {};
+    const errObj = typeof err === "object" && err !== null ? err : { message: String(err) };
+    const baseMsg = errObj.message || errObj.detail || errObj.title || `HTTP ${response.status}`;
+    const payUrl = errObj.payment_url || (response.status === 402 ? STARTER_PACK_URL : null);
+    const alt = errObj.alternative_action || null;
+    let message = alt && !baseMsg.includes(alt) ? `${baseMsg} ${alt}` : baseMsg;
+    if (response.status === 402 && payUrl && !message.includes(payUrl) && !message.includes("suprsonic.ai")) {
+      message = `${message} Add 500 non-expiring credits ($9 once): ${payUrl}`;
+    }
     const error = new Error(message);
     error.status = response.status;
-    error.code = err.code ?? null;
+    error.code = errObj.code ?? null;
+    if (payUrl) error.paymentUrl = payUrl;
     throw error;
   }
   return payload;
