@@ -59,3 +59,20 @@ TikTok adds its logo and creator handle to the file returned by its Save button.
 - Keyless pay-per-call (x402 & Stripe MPP): https://suprsonic.ai/pay-per-call
 
 Made by [Suprsonic](https://suprsonic.ai?utm_source=tiktok-suprsonic&utm_medium=npm), not affiliated with TikTok or ByteDance. MIT license.
+
+## Run in Docker (`linux/amd64` & `linux/arm64`)
+
+Run from any server, Mac, Linux host, or CI pipeline with zero Node setup or proxies:
+
+```bash
+docker run --rm \
+  -v "$PWD/videos:/videos" \
+  -e SUPRSONIC_API_KEY="omk_your_key" \
+  suprsonicai/tiktok-downloader "https://www.tiktok.com/@brand/video/7400000000000000000" --out /videos
+```
+
+- **Docker Hub:** `suprsonicai/tiktok-downloader:latest`
+- **GHCR:** `ghcr.io/founden-bot/tiktok-suprsonic:latest`
+- **Browser tool:** [suprsonic.ai/tiktok-video-downloader](https://suprsonic.ai/tiktok-video-downloader?utm_source=dockerhub&utm_medium=tiktok_downloader)
+- **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=tiktok-downloader)
+- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=tiktok-downloader)
