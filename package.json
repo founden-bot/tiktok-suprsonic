@@ -1,6 +1,6 @@
 {
   "name": "tiktok-suprsonic",
-  "version": "0.1.1",
+  "version": "0.1.4",
   "description": "Download public TikTok videos without watermark (MP4 or MP3/M4A), fetch TikTok captions and list profile videos from Node.js servers. Zero runtime dependencies, no headless browser, no cookies, no proxies.",
   "license": "MIT",
   "type": "module",
