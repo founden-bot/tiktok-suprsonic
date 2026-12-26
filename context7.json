@@ -1,0 +1,16 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "tiktok-suprsonic (No-Watermark TikTok Video & Captions API SDK)",
+  "description": "Download public TikTok videos without watermark (MP4/MP3/M4A), fetch captions, and transcribe via Suprsonic.",
+  "folders": [
+    "."
+  ],
+  "excludeFolders": [
+    ".git",
+    "node_modules"
+  ],
+  "rules": [
+    "Install via `npm install tiktok-suprsonic`. Set `SUPRSONIC_API_KEY` (25 free credits, no card: https://suprsonic.ai/get-api-key). Failed downloads cost $0.",
+    "Try live with zero login at https://suprsonic.ai/playground. Hosted Video MCP Server: https://suprsonic.ai/v1/mcp/video."
+  ]
+}
