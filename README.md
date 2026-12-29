@@ -1,4 +1,4 @@
-# TikTok video download API for Node.js (no watermark)
+# TikTok video download API for Python and Node.js (no watermark)
 
 Download public TikTok videos without watermark as H.264 MP4 or audio-only MP3/M4A, read TikTok captions, and list a profile's videos from Node.js, serverless functions, or Docker. Zero runtime dependencies: no Playwright, no Chromium, no `ms_token` cookies, and no residential proxies.
 
@@ -11,6 +11,28 @@ const result = await downloadTikTok("https://www.tiktok.com/@nasa/video/77207192
   outputDir: "tiktoks",
 });
 console.log(result.savedPath, result.downloadUrl);
+```
+
+## In Python
+
+```python
+import os
+import requests
+
+video = requests.post(
+    "https://suprsonic.ai/v1/video/download",
+    headers={"Authorization": f"Bearer {os.environ['SUPRSONIC_API_KEY']}"},
+    json={"url": "https://www.tiktok.com/@nasa/video/7720719284049022221", "quality": "720"},
+    timeout=180,
+).json()["data"]
+print(video["filename"], video["download_url"])  # the MP4, behind a link that works for an hour
+```
+
+`"format": "mp3"` or `"m4a"` gives the sound alone. [`examples/download.py`](examples/download.py) does the whole job with nothing to
+install: it waits for a long video, saves the file and says why when one is refused.
+
+```bash
+python examples/download.py "https://www.tiktok.com/@nasa/video/7720719284049022221"
 ```
 
 ## Install
