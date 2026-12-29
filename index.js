@@ -10,7 +10,7 @@ import { basename, join } from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
 
-export const VERSION = "0.1.4";
+export const VERSION = "0.1.5";
 export const DEFAULT_BASE_URL = "https://suprsonic.ai";
 export const KEY_URL =
   "https://suprsonic.ai/get-api-key?utm_source=tiktok-suprsonic&utm_medium=npm";
@@ -63,7 +63,7 @@ async function postJson(endpoint, body, { apiKey, baseUrl, fetchImpl = globalThi
     const alt = errObj.alternative_action || null;
     let message = alt && !baseMsg.includes(alt) ? `${baseMsg} ${alt}` : baseMsg;
     if (response.status === 402 && payUrl && !message.includes(payUrl) && !message.includes("suprsonic.ai")) {
-      message = `${message} Add 500 non-expiring credits ($9 once): ${payUrl}`;
+      message = `${message} Add 500 prepaid credits ($9 once): ${payUrl}`;
     }
     const error = new Error(message);
     error.status = response.status;

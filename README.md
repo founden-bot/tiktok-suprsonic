@@ -20,7 +20,7 @@ npm install tiktok-suprsonic
 export SUPRSONIC_API_KEY=omk_...
 ```
 
-A key comes with **25 free credits** once your email is confirmed (no card, enough for 8 no-watermark MP4 downloads, 12 MP3/M4A files, or 25 caption/profile lookups): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=tiktok-suprsonic&utm_medium=npm). After that, $9 buys 500 non-expiring credits (166 videos or 250 audio files). A video that fails costs 0 credits.
+A key comes with **25 free credits** once your email is confirmed (no card, enough for 8 no-watermark MP4 downloads, 12 MP3/M4A files, or 25 caption/profile lookups): [get a free API key](https://suprsonic.ai/get-api-key?utm_source=tiktok-suprsonic&utm_medium=npm). After that, $9 buys 500 credits valid for 12 months (166 videos or 250 audio files). A video that fails costs 0 credits.
 
 ## Audio only, captions, and profile listing
 
@@ -75,7 +75,7 @@ docker run --rm \
 - **GHCR:** `ghcr.io/founden-bot/tiktok-suprsonic:latest`
 - **Browser tool:** [suprsonic.ai/tiktok-video-downloader](https://suprsonic.ai/tiktok-video-downloader?utm_source=dockerhub&utm_medium=tiktok_downloader)
 - **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=dockerhub&utm_medium=tiktok-downloader)
-- **Pro Annual Pass ($290 for 24,000 non-expiring credits):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=tiktok-downloader)
+- **Pro Annual Pass ($290 for 24,000 credits valid for 12 months):** [suprsonic.ai/get-api-key?buy_pack=annual_pro_290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=dockerhub&utm_medium=tiktok-downloader)
 
 ## 1-Click Login, Official MCP OCI Containers & Self-Serve Pricing
 
